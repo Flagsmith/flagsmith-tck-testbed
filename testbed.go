@@ -30,7 +30,7 @@ var assets embed.FS
 
 const (
 	// ImageRepository is where the testbed image is published.
-	ImageRepository = "ghcr.io/aepfli/flagsmith-tck-testbed"
+	ImageRepository = "ghcr.io/flagsmith/flagsmith-tck-testbed"
 
 	// ImageTag is the image tag of this release. release-please stamps it on every
 	// release, together with version.txt and the compose file's default.
@@ -42,7 +42,7 @@ const (
 )
 
 // Image returns the pinned image reference of this release,
-// e.g. "ghcr.io/aepfli/flagsmith-tck-testbed:0.2.0".
+// e.g. "ghcr.io/flagsmith/flagsmith-tck-testbed:0.2.0".
 func Image() string {
 	return ImageRepository + ":" + ImageTag
 }
