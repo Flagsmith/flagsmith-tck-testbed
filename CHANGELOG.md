@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/Flagsmith/flagsmith-tck-testbed/compare/v0.5.0...v0.6.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* the Go module path is now github.com/Flagsmith/flagsmith-tck-testbed and the image is ghcr.io/flagsmith/flagsmith-tck-testbed. Releases up to 0.5.0 stay under the aepfli names.
+
+### Features
+
+* move image and Go module to the Flagsmith org ([#16](https://github.com/Flagsmith/flagsmith-tck-testbed/issues/16)) ([e04ff64](https://github.com/Flagsmith/flagsmith-tck-testbed/commit/e04ff64d690722f3df1f956f9829649625b7df9c))
+* Update Flagsmith Edge Proxy to v2.24.1 ([#14](https://github.com/Flagsmith/flagsmith-tck-testbed/issues/14)) ([79ab050](https://github.com/Flagsmith/flagsmith-tck-testbed/commit/79ab05085dd8fd3f8a9e0d1f7bc84c763b7ac1a7))
+
 ## [0.5.0](https://github.com/aepfli/flagsmith-tck-testbed/compare/v0.4.0...v0.5.0) (2026-12-07)
 
 
