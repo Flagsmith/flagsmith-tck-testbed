@@ -20,7 +20,7 @@ and is rewritten from the exact environment document the scenario starts with
 above. These pins are the only place the reference versions are set.
 
 They are the libraries the Edge Proxy runs, but not its versions: the image's Edge Proxy brings its
-own (edge-proxy 2.24.0 runs flagsmith 6.2.2 and flagsmith-flag-engine 11.1.1), and Renovate bumps
+own (edge-proxy 2.24.1 runs flagsmith 6.2.2 and flagsmith-flag-engine 11.1.1), and Renovate bumps
 it apart from these pins. So a generated value is the Python reference engine's answer at these
 pins, not by construction the Edge Proxy's. CI's `remote` job prints the versions the built image
 runs next to these pins, then checks with tools/verify-remote.py that the Edge Proxy serves every

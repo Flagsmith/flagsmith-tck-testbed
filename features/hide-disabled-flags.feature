@@ -19,7 +19,7 @@ Feature: Flagsmith: hide_disabled_flags does not hide a disabled flag from local
   # Remote mode: the Edge Proxy applies the setting only to client-side keys, and the TCK uses the
   # server-side key, so through the Edge Proxy the flag is served disabled too, and the same
   # expectations hold. The real Flagsmith API hides disabled flags for every key type; these
-  # scenarios pin the Edge Proxy (2.24.0), not production `/api/v1/flags/`.
+  # scenarios pin the Edge Proxy (2.24.1), not production `/api/v1/flags/`.
   #
   # Tags:
   # - @hide-disabled-flags: the scenarios that assert the disabled flag is visible and DISABLED

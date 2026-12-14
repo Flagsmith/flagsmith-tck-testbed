@@ -173,7 +173,7 @@ editing a step without regenerating, or regenerating from inputs the steps do no
 `--check` even when the value happens to stay the same.
 
 The pins are the libraries the Edge Proxy runs, not necessarily its versions: the image's Edge
-Proxy brings its own (edge-proxy 2.24.0 runs flagsmith 6.2.2 and flagsmith-flag-engine 11.1.1).
+Proxy brings its own (edge-proxy 2.24.1 runs flagsmith 6.2.2 and flagsmith-flag-engine 11.1.1).
 An expected value is what the **Python reference engine** computes at the pins. CI shows that the
 image serves the same: it prints the versions the image runs and runs every `@remote` row against
 it (`tools/verify-remote.py`). Where engines in other languages may legitimately disagree, the rows

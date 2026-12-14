@@ -262,7 +262,7 @@ refresh-interval option. How to pin them is in
 [`tools/generate-expected.py`](tools/generate-expected.py) evaluates every row against the
 scenario's environment document with the Flagsmith Python SDK and flagsmith-flag-engine, pinned in
 that file. So an expected value is what the Python reference engine computes. The Edge Proxy runs
-the same libraries at its own versions (edge-proxy 2.24.0: flagsmith 6.2.2, flagsmith-flag-engine
+the same libraries at its own versions (edge-proxy 2.24.1: flagsmith 6.2.2, flagsmith-flag-engine
 11.1.1), which Renovate bumps apart from the generator's pins. The generator rewrites only the blocks between
 `# BEGIN GENERATED <name>` and `# END GENERATED <name>`; the per-area logic is in
 [`tools/expected/`](tools/expected). After changing a config or a row's inputs:
@@ -430,7 +430,7 @@ in open-feature/spec (Apache-2.0, see [`flags/README.md`](flags/README.md)). Whe
 
 ### Bumping the Edge Proxy
 
-The image is built `FROM flagsmith/edge-proxy`, pinned to 2.24.0 by tag and digest in the
+The image is built `FROM flagsmith/edge-proxy`, pinned to 2.24.1 by tag and digest in the
 [`Dockerfile`](Dockerfile). Renovate proposes Edge Proxy upgrades, bumping tag and digest together,
 as `feat` commits, so merging one cuts a release. Before merging, check that:
 
