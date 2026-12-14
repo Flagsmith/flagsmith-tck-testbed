@@ -10,8 +10,10 @@ Image: `ghcr.io/flagsmith/flagsmith-tck-testbed`. Repository and Go module:
 
 > **Moved from `aepfli`.** The repository used to live at `github.com/aepfli/flagsmith-tck-testbed`.
 > Releases up to and including 0.5.0 were published as `ghcr.io/aepfli/flagsmith-tck-testbed` with
-> the Go module `github.com/aepfli/flagsmith-tck-testbed`, and those stay where they are. The first
-> release after 0.5.0 is the first one under the names above.
+> the Go module `github.com/aepfli/flagsmith-tck-testbed`, and those stay where they are. 0.6.0 is
+> the first release under the names above: `ghcr.io/flagsmith/flagsmith-tck-testbed:0.6.0` and
+> `github.com/Flagsmith/flagsmith-tck-testbed@v0.6.0`. Between this change and that release, the
+> compose default on `main` names an image that does not exist yet; pin a release tag.
 
 ## Background: what the provider TCK is
 
