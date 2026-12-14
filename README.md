@@ -392,13 +392,13 @@ Flagsmith-specific scenarios that go beyond the canonical TCK live in this repos
 
 ### Releasing
 
-Releases are cut by [release-please](https://github.com/googleapis/release-please) from Conventional
-Commit titles. It keeps a release pull request open that bumps `version.txt`, `CHANGELOG.md` and the
+Releases are cut by [release-please](https://github.com/googleapis/release-please), run by the
+`flagsmith-engineering` GitHub App, from Conventional Commit titles. It keeps a release pull request open that bumps `version.txt`, `CHANGELOG.md` and the
 image tag in `docker-compose.yaml` and in `testbed.go` (`ImageTag`, which the Go module exposes).
 Do not edit `version.txt` by hand; `go test ./...` at the root fails if the three disagree.
 
-Merging the release pull request tags `vX.Y.Z`, creates the GitHub release and publishes the image
-as `X.Y.Z`, `X.Y` and `latest`, for `linux/amd64` and `linux/arm64`, after the same smoke test every
+Merging the release pull request tags `vX.Y.Z` and creates the GitHub release. The tag push
+publishes the image as `X.Y.Z`, `X.Y` and `latest` for stable releases (prereleases omit `latest`), for `linux/amd64` and `linux/arm64`, after the same smoke test every
 build runs. Pushes to `main` publish `main` and `sha-<commit>`. Pull requests build and smoke-test
 the image but never push it.
 

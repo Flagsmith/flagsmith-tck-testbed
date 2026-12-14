@@ -3,17 +3,11 @@ name: build
 on:
   push:
     branches: [main]
+    # Release tags are pushed by release-please, run by the flagsmith-engineering app.
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
   pull_request:
     branches: [main]
   workflow_dispatch:
-  # Releases are cut by release-please.yaml, which calls this workflow with the release tag. A tag
-  # pushed with the default token does not trigger workflows, so there is no `push: tags` trigger.
-  workflow_call:
-    inputs:
-      release-tag:
-        description: Git tag to build and publish as a release, e.g. v0.2.0
-        type: string
-        required: true
 
 permissions:
   contents: read
@@ -32,8 +26,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          ref: ${{ inputs.release-tag || github.ref }}
 
       # The launchpad's unit tests come before any image is built: they cover the control API
       # contract and the copy-on-write publish path against a fake proxy, so a regression fails
@@ -258,14 +250,13 @@ jobs:
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          flavor: latest=false
+          flavor: latest=auto
           tags: |
-            type=ref,event=branch,enable=${{ inputs.release-tag == '' }}
+            type=ref,event=branch
             type=sha,format=long
             type=ref,event=pr
-            type=semver,pattern={{version}},value=${{ inputs.release-tag }},enable=${{ inputs.release-tag != '' }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.release-tag }},enable=${{ inputs.release-tag != '' }}
-            type=raw,value=latest,enable=${{ inputs.release-tag != '' && !contains(inputs.release-tag, '-') }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
 
       - name: Build and push (${{ env.PLATFORMS }})
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
