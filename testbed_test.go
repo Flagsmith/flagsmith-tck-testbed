@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	testbed "github.com/aepfli/flagsmith-tck-testbed"
+	testbed "github.com/Flagsmith/flagsmith-tck-testbed"
 )
 
 // The image tag, version.txt and the compose default are stamped independently by

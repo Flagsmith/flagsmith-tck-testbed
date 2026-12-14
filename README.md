@@ -5,13 +5,13 @@ the real Flagsmith [Edge Proxy](https://github.com/Flagsmith/edge-proxy) and exp
 control API the TCK drives, so every OpenFeature Flagsmith provider can be tested against the same
 known flag state.
 
-Image: `ghcr.io/aepfli/flagsmith-tck-testbed`. Repository and Go module:
-`github.com/aepfli/flagsmith-tck-testbed`.
+Image: `ghcr.io/flagsmith/flagsmith-tck-testbed`. Repository and Go module:
+`github.com/Flagsmith/flagsmith-tck-testbed`.
 
-> **Planned transfer to the Flagsmith org.** The repository is meant to move to the Flagsmith
-> organisation. When it does, the image name and the Go module path will change with it; the
-> release that makes the change will say so in its changelog. Until then, the names above are the
-> only ones published.
+> **Moved from `aepfli`.** The repository used to live at `github.com/aepfli/flagsmith-tck-testbed`.
+> Releases up to and including 0.5.0 were published as `ghcr.io/aepfli/flagsmith-tck-testbed` with
+> the Go module `github.com/aepfli/flagsmith-tck-testbed`, and those stay where they are. The first
+> release after 0.5.0 is the first one under the names above.
 
 ## Background: what the provider TCK is
 
@@ -63,7 +63,7 @@ Pin a released version. `:latest` is the newest release; `:main` and `:sha-<comm
 from the tip of `main`.
 
 ```bash
-docker run -d --name flagsmith-tck -P ghcr.io/aepfli/flagsmith-tck-testbed:<version>
+docker run -d --name flagsmith-tck -P ghcr.io/flagsmith/flagsmith-tck-testbed:<version>
 
 PROXY=$(docker port flagsmith-tck 8000/tcp | head -1)
 CONTROL=$(docker port flagsmith-tck 8080/tcp | head -1)
@@ -290,12 +290,12 @@ image tag move together, the same way the flagd providers consume
 
 ### Go: the module
 
-The repository root is a Go module, `github.com/aepfli/flagsmith-tck-testbed` (package `testbed`),
-that embeds `features/` (with STEPS.md), `configs/` and `docker-compose.yaml`. The path will change
-when the repository moves to the Flagsmith organisation.
+The repository root is a Go module, `github.com/Flagsmith/flagsmith-tck-testbed` (package `testbed`),
+that embeds `features/` (with STEPS.md), `configs/` and `docker-compose.yaml`. Tags up to v0.5.0
+declare the old path, `github.com/aepfli/flagsmith-tck-testbed`.
 
 ```bash
-go get github.com/aepfli/flagsmith-tck-testbed@vX.Y.Z
+go get github.com/Flagsmith/flagsmith-tck-testbed@vX.Y.Z
 ```
 
 | API | What it is |
@@ -303,7 +303,7 @@ go get github.com/aepfli/flagsmith-tck-testbed@vX.Y.Z
 | `testbed.Features()` | `fs.FS` rooted at `features/`: every `*.feature` and `STEPS.md`; hand it to godog as `Options.FS` |
 | `testbed.Configs()` | `fs.FS` rooted at `configs/`: `<name>.json` per named configuration |
 | `testbed.FS()` | everything, laid out like the repository |
-| `testbed.Image()` | the image of this release, `ghcr.io/aepfli/flagsmith-tck-testbed:X.Y.Z` (`ImageRepository`, `ImageTag`) |
+| `testbed.Image()` | the image of this release, `ghcr.io/flagsmith/flagsmith-tck-testbed:X.Y.Z` (`ImageRepository`, `ImageTag`) |
 | `testbed.ComposeYAML()`, `testbed.Materialize(dir)` | the compose file, as bytes or written to disk with the rest |
 | `testbed.Version()` | the release, without the `v` |
 
@@ -322,13 +322,13 @@ Add the repository as a submodule pinned to a release tag, with a `branch` line 
 new tags as version updates:
 
 ```bash
-git submodule add https://github.com/aepfli/flagsmith-tck-testbed.git <path>/flagsmith-testbed
+git submodule add https://github.com/Flagsmith/flagsmith-tck-testbed.git <path>/flagsmith-testbed
 git -C <path>/flagsmith-testbed checkout vX.Y.Z
 git config -f .gitmodules submodule.<path>/flagsmith-testbed.branch vX.Y.Z
 ```
 
 Then read `<path>/flagsmith-testbed/features` as the feature directory, and run
-`ghcr.io/aepfli/flagsmith-tck-testbed:X.Y.Z`, the same version as the tag: either use the
+`ghcr.io/flagsmith/flagsmith-tck-testbed:X.Y.Z`, the same version as the tag: either use the
 submodule's `docker-compose.yaml`, whose default is that image, or keep your own compose file with
 its default moved to it whenever the submodule moves. CI must check submodules out
 (`actions/checkout` with `submodules: recursive`, or `git submodule update --init` before the tests).
