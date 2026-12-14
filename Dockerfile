@@ -15,7 +15,7 @@ WORKDIR /src
 COPY launchpad/ ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /launchpad .
 
-FROM flagsmith/edge-proxy:2.24.0@sha256:d85d754fc2a0e587f0a7928226a2b283792dc9db8861ef3b22301a9b32ab2801
+FROM flagsmith/edge-proxy:2.24.1@sha256:a5802242e1d70a6dd8d8cc3ce6c84b21fef0490c2a9e2f97006ba10b6af728e5
 USER root
 COPY --from=builder /launchpad /launchpad
 COPY flags/ /flags/
