@@ -398,7 +398,7 @@ image tag in `docker-compose.yaml` and in `testbed.go` (`ImageTag`, which the Go
 Do not edit `version.txt` by hand; `go test ./...` at the root fails if the three disagree.
 
 Merging the release pull request tags `vX.Y.Z` and creates the GitHub release. The tag push
-publishes the image as `X.Y.Z`, `X.Y` and `latest`, for `linux/amd64` and `linux/arm64`, after the same smoke test every
+publishes the image as `X.Y.Z`, `X.Y` and `latest` for stable releases (prereleases omit `latest`), for `linux/amd64` and `linux/arm64`, after the same smoke test every
 build runs. Pushes to `main` publish `main` and `sha-<commit>`. Pull requests build and smoke-test
 the image but never push it.
 
